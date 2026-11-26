@@ -1,0 +1,427 @@
+{
+ "atualizado": "2026-11-26T14:51:28+00:00",
+ "membros": [
+  {
+   "nome": "Teylera Season",
+   "level": 628,
+   "resets": 32,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": "Líder"
+  },
+  {
+   "nome": "Albatank",
+   "level": 749,
+   "resets": 10,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": "Vice"
+  },
+  {
+   "nome": "Esfi Hahaha",
+   "level": 867,
+   "resets": 23,
+   "vocacao": "Royal Paladin",
+   "online": true,
+   "cargo": "Vice"
+  },
+  {
+   "nome": "Guidao Palao",
+   "level": 794,
+   "resets": 10,
+   "vocacao": "Royal Paladin",
+   "online": true,
+   "cargo": "Vice"
+  },
+  {
+   "nome": "Pink Sem Dano",
+   "level": 1010,
+   "resets": 18,
+   "vocacao": "Royal Paladin",
+   "online": true,
+   "cargo": "Vice"
+  },
+  {
+   "nome": "Yagoodz Hahahasz",
+   "level": 947,
+   "resets": 11,
+   "vocacao": "Master Sorcerer",
+   "online": true,
+   "cargo": "Vice"
+  },
+  {
+   "nome": "Analcura",
+   "level": 913,
+   "resets": 5,
+   "vocacao": "Elder Druid",
+   "online": false,
+   "cargo": ""
+  },
+  {
+   "nome": "Black Druid",
+   "level": 957,
+   "resets": 6,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Cerebrosz",
+   "level": 985,
+   "resets": 4,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Curandeiro On Osiris",
+   "level": 955,
+   "resets": 4,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Diegao Off Osiris",
+   "level": 935,
+   "resets": 9,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Duck Dodgers",
+   "level": 846,
+   "resets": 6,
+   "vocacao": "Royal Paladin",
+   "online": false,
+   "cargo": ""
+  },
+  {
+   "nome": "Fiodor Dostoievski",
+   "level": 837,
+   "resets": 5,
+   "vocacao": "Elite Knight",
+   "online": false,
+   "cargo": ""
+  },
+  {
+   "nome": "Frtzika",
+   "level": 851,
+   "resets": 27,
+   "vocacao": "Master Sorcerer",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Gordinhu Gostoso",
+   "level": 765,
+   "resets": 5,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Kai Maiegs",
+   "level": 837,
+   "resets": 12,
+   "vocacao": "Royal Paladin",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Khauzz Comeback",
+   "level": 921,
+   "resets": 7,
+   "vocacao": "Master Sorcerer",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Lillith",
+   "level": 218,
+   "resets": 6,
+   "vocacao": "Exalted Monk",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Lipe Knightt",
+   "level": 952,
+   "resets": 7,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Maguinn Comeback",
+   "level": 1156,
+   "resets": 16,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Matador From Hell",
+   "level": 1285,
+   "resets": 8,
+   "vocacao": "Royal Paladin",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Maubrus Maiegs",
+   "level": 980,
+   "resets": 7,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Mekzera",
+   "level": 810,
+   "resets": 14,
+   "vocacao": "Royal Paladin",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Obi Wan Kenobii",
+   "level": 883,
+   "resets": 7,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Rusha",
+   "level": 964,
+   "resets": 12,
+   "vocacao": "Exalted Monk",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Search",
+   "level": 999,
+   "resets": 17,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Shiny Alakazam",
+   "level": 1007,
+   "resets": 3,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Tank From Hell",
+   "level": 975,
+   "resets": 5,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Voidfang",
+   "level": 1022,
+   "resets": 3,
+   "vocacao": "Elite Knight",
+   "online": true,
+   "cargo": ""
+  },
+  {
+   "nome": "Zerbus",
+   "level": 1542,
+   "resets": 3,
+   "vocacao": "Elder Druid",
+   "online": true,
+   "cargo": ""
+  }
+ ],
+ "historico": {
+  "Teylera Season": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    32
+   ]
+  ],
+  "Albatank": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    10
+   ]
+  ],
+  "Esfi Hahaha": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    23
+   ]
+  ],
+  "Guidao Palao": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    10
+   ]
+  ],
+  "Pink Sem Dano": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    18
+   ]
+  ],
+  "Yagoodz Hahahasz": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    11
+   ]
+  ],
+  "Analcura": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    5
+   ]
+  ],
+  "Black Druid": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    6
+   ]
+  ],
+  "Cerebrosz": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    4
+   ]
+  ],
+  "Curandeiro On Osiris": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    4
+   ]
+  ],
+  "Diegao Off Osiris": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    9
+   ]
+  ],
+  "Duck Dodgers": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    6
+   ]
+  ],
+  "Fiodor Dostoievski": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    5
+   ]
+  ],
+  "Frtzika": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    27
+   ]
+  ],
+  "Gordinhu Gostoso": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    5
+   ]
+  ],
+  "Kai Maiegs": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    12
+   ]
+  ],
+  "Khauzz Comeback": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    7
+   ]
+  ],
+  "Lillith": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    6
+   ]
+  ],
+  "Lipe Knightt": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    7
+   ]
+  ],
+  "Maguinn Comeback": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    16
+   ]
+  ],
+  "Matador From Hell": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    8
+   ]
+  ],
+  "Maubrus Maiegs": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    7
+   ]
+  ],
+  "Mekzera": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    14
+   ]
+  ],
+  "Obi Wan Kenobii": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    7
+   ]
+  ],
+  "Rusha": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    12
+   ]
+  ],
+  "Search": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    17
+   ]
+  ],
+  "Shiny Alakazam": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    3
+   ]
+  ],
+  "Tank From Hell": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    5
+   ]
+  ],
+  "Voidfang": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    3
+   ]
+  ],
+  "Zerbus": [
+   [
+    "2026-11-26T14:51:28+00:00",
+    3
+   ]
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Have Season · Painel de resets</title>
+<style>
+:root{--bg:#f3f5f2;--surf:#fff;--ink:#16211d;--mut:#5d6b65;--line:#d9dfdb;--acc:#b4600a;--accbg:#f6e4d0;--on:#1f7a4d;--off:#8a8f8c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--surf:#16231e;--ink:#e8eee9;--mut:#93a39a;--line:#26372f;--acc:#f0a04b;--accbg:#3a2a16;--on:#5fd69a;--off:#6b7872}}
+:root[data-theme="dark"]{--bg:#0f1815;--surf:#16231e;--ink:#e8eee9;--mut:#93a39a;--line:#26372f;--acc:#f0a04b;--accbg:#3a2a16;--on:#5fd69a;--off:#6b7872}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 28px/1.2 Georgia,"Times New Roman",serif;margin:0}
+.sub{color:var(--mut);margin:4px 0 20px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font:700 26px Georgia,serif}
+.stat span{color:var(--mut);font-size:13px}
+.stat.hl b{color:var(--acc)}
+h2{font:700 18px Georgia,serif;margin:24px 0 10px}
+.top{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:14px}
+.row i{display:block;height:14px;border-radius:3px;background:var(--acc)}
+.row em{font-style:normal;font-weight:700;text-align:right}
+.row a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}
+input{flex:1;min-width:160px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{cursor:pointer;color:var(--mut);font-weight:600;user-select:none}
+th:hover,th:focus-visible{color:var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.r{font-weight:700;color:var(--acc)}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--off)}
+.dot.on{background:var(--on)}
+.tag{font-size:12px;background:var(--accbg);color:var(--acc);border-radius:10px;padding:1px 8px;margin-left:6px}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+a:focus-visible,th:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Have Season</h1>
+<p class="sub">Guild do AmonOT · mundo Osiris · <span id="upd">carregando dados…</span></p>
+<section class="stats" id="stats"></section>
+<h2>Top 10 em resets</h2>
+<div class="top" id="top"></div>
+<h2>Membros</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Buscar personagem" aria-label="Buscar personagem">
+<select id="voc" aria-label="Filtrar por vocação"><option value="">Todas as vocações</option></select>
+<select id="st" aria-label="Filtrar por status"><option value="">Online e offline</option><option value="1">Só online</option><option value="0">Só offline</option></select>
+</div>
+<div class="wrap"><table><thead><tr>
+<th data-k="0" tabindex="0">Nome</th><th data-k="1" tabindex="0">Level</th><th data-k="2" tabindex="0">Resets</th><th data-k="3" tabindex="0">Vocação</th><th data-k="4" tabindex="0">Status</th><th data-k="6" tabindex="0">24 h</th><th data-k="7" tabindex="0">7 dias</th>
+</tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Atualizado automaticamente a cada 30 minutos a partir da página da guild. As colunas 24 h e 7 dias mostram quantos resets o personagem ganhou no período.</p>
+</main>
+<script>
+var D=[],H={};
+var $=function(i){return document.getElementById(i)};
+var url=function(n){return "https://amonot.online/characters?name="+encodeURIComponent(n).replace(/%20/g,"+")};
+function build(){
+var tot=D.reduce(function(s,r){return s+r[2]},0),on=D.filter(function(r){return r[4]}).length;
+var avgL=Math.round(D.reduce(function(s,r){return s+r[1]},0)/D.length);
+[["Membros",D.length,""],["Online agora",on,""],["Resets somados",tot,"hl"],["Média de resets",(tot/D.length).toFixed(1),"hl"],["Level médio",avgL,""]].forEach(function(s){
+$("stats").insertAdjacentHTML("beforeend",'<div class="stat '+s[2]+'"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>')});
+var top=D.slice().sort(function(a,b){return b[2]-a[2]||b[1]-a[1]}).slice(0,10),mx=top[0][2];
+top.forEach(function(r){$("top").insertAdjacentHTML("beforeend",'<div class="row"><a href="'+url(r[0])+'" target="_blank" rel="noopener">'+r[0]+'</a><i style="width:'+(r[2]/mx*100)+'%"></i><em>'+r[2]+'</em></div>')});
+var vs=[];D.forEach(function(r){if(vs.indexOf(r[3])<0)vs.push(r[3])});vs.sort();
+vs.forEach(function(v){$("voc").insertAdjacentHTML("beforeend","<option>"+v+"</option>")});
+}
+var key=2,dir=-1;
+function g(v){return v>0?"+"+v:"–"}
+function gain(n,h,cur){var a=H[n];if(!a||!a.length)return 0;var c=Date.now()-h*36e5,b=a[0][1];a.forEach(function(p){if(Date.parse(p[0])<=c)b=p[1]});return Math.max(0,cur-b)}
+function draw(){
+var q=$("q").value.toLowerCase(),v=$("voc").value,s=$("st").value;
+var rows=D.filter(function(r){return r[0].toLowerCase().indexOf(q)>=0&&(!v||r[3]===v)&&(s===""||String(r[4])===s)});
+rows.sort(function(a,b){var x=a[key],y=b[key];return (x>y?1:x<y?-1:0)*dir||b[2]-a[2]});
+$("tb").innerHTML=rows.map(function(r){return '<tr><td><a href="'+url(r[0])+'" target="_blank" rel="noopener" style="color:inherit">'+r[0]+'</a>'+(r[5]?'<span class="tag">'+r[5]+'</span>':'')+'</td><td class="n">'+r[1]+'</td><td class="n r">'+r[2]+'</td><td>'+r[3]+'</td><td><span class="dot '+(r[4]?'on':'')+'"></span>'+(r[4]?'Online':'Offline')+'</td><td class="n r">'+g(r[6])+'</td><td class="n r">'+g(r[7])+'</td></tr>'}).join("")||'<tr><td colspan="7">Nenhum personagem encontrado. Ajuste os filtros.</td></tr>'}
+document.querySelectorAll("th").forEach(function(h){
+function go(){var k=+h.dataset.k;if(k===key)dir=-dir;else{key=k;dir=(k===0||k===3)?1:-1}draw()}
+h.addEventListener("click",go);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+["q","voc","st"].forEach(function(i){$(i).addEventListener("input",draw)});
+fetch("data.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){
+H=j.historico||{};
+D=j.membros.map(function(m){return [m.nome,m.level,m.resets,m.vocacao,m.online?1:0,m.cargo||"",gain(m.nome,24,m.resets),gain(m.nome,168,m.resets)]});
+$("upd").textContent="atualizado em "+new Date(j.atualizado).toLocaleString("pt-BR");
+build();draw();
+}).catch(function(){$("upd").textContent="não foi possível carregar data.json"});
+</script>
+</body>
+</html>
